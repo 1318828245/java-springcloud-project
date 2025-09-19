@@ -12,6 +12,7 @@ import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -51,5 +52,8 @@ public class FeeRuleServiceImpl implements FeeRuleService {
         // feeRuleResponse -- feeRuleResponseVo
         BeanUtils.copyProperties(feeRuleResponse,feeRuleResponseVo);
         return feeRuleResponseVo;
+
+
+
     }
 }

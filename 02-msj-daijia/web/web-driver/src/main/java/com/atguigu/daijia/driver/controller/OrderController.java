@@ -63,6 +63,15 @@ public class OrderController {
         return Result.ok(orderService.searchDriverCurrentOrder(driverId));
     }
 
+//    @Operation(summary = "查找司机端当前订单")
+//    @GuiguLogin
+//    @GetMapping("/searchDriverCurrentOrder")
+//    public Result<CurrentOrderInfoVo> searchDriverCurrentOrder() {
+//        CurrentOrderInfoVo currentOrderInfoVo = new CurrentOrderInfoVo();
+//        currentOrderInfoVo.setIsHasCurrentOrder(false);
+//        return Result.ok(currentOrderInfoVo);
+//    }
+
     @Operation(summary = "获取订单账单详细信息")
     @GuiguLogin
     @GetMapping("/getOrderInfo/{orderId}")

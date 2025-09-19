@@ -62,7 +62,7 @@ public class TestServiceImpl implements TestService{
 
     //lua脚本保证原子性
 //    @Override
-//    public void testLock() {
+//    public void testLock1() {
 //        //从redis里面获取数据
 //        String uuid = UUID.randomUUID().toString();
 //        //1 获取当前锁  setnx  + 设置过期时间
@@ -102,7 +102,7 @@ public class TestServiceImpl implements TestService{
 //        } else {
 //            try {
 //                Thread.sleep(100);
-//                this.testLock();
+//                this.testLock1();
 //            } catch (InterruptedException e) {
 //                e.printStackTrace();
 //            }
@@ -111,7 +111,7 @@ public class TestServiceImpl implements TestService{
 
     //uuid防止误删
 //    @Override
-//    public void testLock() {
+//    public void testLock1() {
 //        //从redis里面获取数据
 //        String uuid = UUID.randomUUID().toString();
 //        //1 获取当前锁  setnx  + 设置过期时间
@@ -143,7 +143,7 @@ public class TestServiceImpl implements TestService{
 //        } else {
 //            try {
 //                Thread.sleep(100);
-//                this.testLock();
+//                this.testLock1();
 //            } catch (InterruptedException e) {
 //                e.printStackTrace();
 //            }
@@ -152,7 +152,7 @@ public class TestServiceImpl implements TestService{
 
     //redis里面setnx实现
 //    @Override
-//    public void testLock() {
+//    public void testLock1() {
 //        //从redis里面获取数据
 //       //1 获取当前锁  setnx  + 设置过期时间
 //       //        Boolean ifAbsent = redisTemplate.opsForValue().setIfAbsent("lock", "lock");
@@ -179,7 +179,7 @@ public class TestServiceImpl implements TestService{
 //        } else {
 //            try {
 //                Thread.sleep(100);
-//                this.testLock();
+//                this.testLock1();
 //            } catch (InterruptedException e) {
 //                e.printStackTrace();
 //            }
@@ -187,18 +187,18 @@ public class TestServiceImpl implements TestService{
 //    }
 
     //本地锁演示
-    public synchronized void testLock1() {
-        //从redis里面获取数据
-        String value = redisTemplate.opsForValue().get("num");
-
-        if(StringUtils.isBlank(value)) {
-            return;
-        }
-
-        //把从redis获取数据+1
-        int num = Integer.parseInt(value);
-
-        //数据+1之后放回到redis里面
-        redisTemplate.opsForValue().set("num",String.valueOf(++num));
-    }
+//    public synchronized void testLock1() {
+//        //从redis里面获取数据
+//        String value = redisTemplate.opsForValue().get("num");
+//
+//        if(StringUtils.isBlank(value)) {
+//            return;
+//        }
+//
+//        //把从redis获取数据+1
+//        int num = Integer.parseInt(value);
+//
+//        //数据+1之后放回到redis里面
+//        redisTemplate.opsForValue().set("num",String.valueOf(++num));
+//    }
 }

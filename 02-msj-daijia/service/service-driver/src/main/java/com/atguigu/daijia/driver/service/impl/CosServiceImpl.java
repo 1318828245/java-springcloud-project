@@ -66,7 +66,7 @@ public class CosServiceImpl implements CosService {
         }
         putObjectRequest.setStorageClass(StorageClass.Standard);
         PutObjectResult putObjectResult = cosClient.putObject(putObjectRequest); //上传文件
-        cosClient.shutdown();
+
 
         //图片审核
         Boolean imageAuditing = ciService.imageAuditing(uploadPath);
@@ -75,7 +75,7 @@ public class CosServiceImpl implements CosService {
             cosClient.deleteObject(tencentCloudProperties.getBucketPrivate(),uploadPath);
             throw new GuiguException(ResultCodeEnum.IMAGE_AUDITION_FAIL);
         }
-
+        cosClient.shutdown();
         //返回vo对象
         CosUploadVo cosUploadVo = new CosUploadVo();
         cosUploadVo.setUrl(uploadPath);

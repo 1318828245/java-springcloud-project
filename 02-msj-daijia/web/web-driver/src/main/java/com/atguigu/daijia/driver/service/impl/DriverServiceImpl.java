@@ -50,7 +50,7 @@ public class DriverServiceImpl implements DriverService {
         //放到redis，设置过期时间
         redisTemplate.opsForValue().set(RedisConstant.USER_LOGIN_KEY_PREFIX + token,
                                              driverId.toString(),
-                                             RedisConstant.USER_LOGIN_KEY_TIMEOUT,
+                                              RedisConstant.USER_LOGIN_KEY_TIMEOUT,
                                              TimeUnit.SECONDS);
         return token;
     }
@@ -124,7 +124,6 @@ public class DriverServiceImpl implements DriverService {
 
         //删除司机位置信息
         locationFeignClient.removeDriverLocation(driverId);
-
         //清空司机临时队列
         newOrderFeignClient.clearNewOrderQueueData(driverId);
         return true;

@@ -3,7 +3,8 @@ package  com.atguigu.daijia
 
 import com.atguigu.daijia.model.form.rules.FeeRuleRequest;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
+import java.math.RoundingMode
+import com.atguigu.daijia.model.vo.rules.FeeRuleResponse;
 
 global com.atguigu.daijia.model.vo.rules.FeeRuleResponse feeRuleResponse;
 
@@ -27,6 +28,7 @@ rule "起步价 00:00:00-07:00:00  19元(含3公里)"
         feeRuleResponse.setExceedDistancePrice(new BigDecimal("4.0"));
         System.out.println("00:00:00-07:00:00 " + feeRuleResponse.getBaseDistance() + "公里，起步价:" + feeRuleResponse.getBaseDistanceFee() + "元");
 end
+
 
 rule "起步价 07:00:00-23:59:59  19元(含5公里)"
     salience 10          //指定优先级，数值越大优先级越高，不指定的情况下由上到下执行

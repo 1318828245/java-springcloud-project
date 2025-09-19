@@ -31,7 +31,7 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
 
     @Autowired
     private WxMaService wxMaService;
-    
+
     @Autowired
     private CustomerInfoMapper customerInfoMapper;
 
@@ -105,6 +105,7 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
         try {
             WxMaPhoneNumberInfo phoneNoInfo =
                     wxMaService.getUserService().getPhoneNoInfo(updateWxPhoneForm.getCode());
+
             String phoneNumber = phoneNoInfo.getPhoneNumber();
 
             //更新用户信息

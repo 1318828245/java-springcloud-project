@@ -85,6 +85,8 @@ public class DriverInfoController {
         return Result.ok(driverInfoService.updateServiceStatus(driverId, status));
     }
 
+
+
     @Operation(summary = "获取司机基本信息")
     @GetMapping("/getDriverInfo/{driverId}")
     public Result<DriverInfoVo> getDriverInfoOrder(@PathVariable Long driverId) {

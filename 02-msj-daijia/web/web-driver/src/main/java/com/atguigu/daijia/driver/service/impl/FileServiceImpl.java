@@ -39,7 +39,7 @@ public class FileServiceImpl implements FileService {
             if (!found) {       // 如果不存在，那么此时就创建一个新的桶
                 minioClient.makeBucket(MakeBucketArgs.builder().bucket(minioProperties.getBucketName()).build());
             } else {  // 如果存在打印信息
-                System.out.println("Bucket 'daijia' already exists.");
+                System.out.println("Bucket '01-msj-daijia' already exists.");
             }
 
             // 设置存储对象名称

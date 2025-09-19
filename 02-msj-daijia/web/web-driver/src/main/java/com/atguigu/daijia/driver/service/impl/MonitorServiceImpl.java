@@ -44,4 +44,5 @@ public class MonitorServiceImpl implements MonitorService {
         orderMonitorFeignClient.saveMonitorRecord(orderMonitorRecord);
         return true;
     }
+
 }
