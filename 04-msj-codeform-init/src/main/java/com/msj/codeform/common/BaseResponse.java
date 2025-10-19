@@ -1,13 +1,16 @@
 package com.msj.codeform.common;
 
 import java.io.Serializable;
-
-import lombok.AllArgsConstructor;
 import lombok.Data;
 
-
+/**
+ * 通用返回类
+ *
+ * @param <T>
+ * @author <a href="https://github.com/liyupi">程序员鱼皮</a>
+ * @from <a href="https://yupi.icu">编程导航知识星球</a>
+ */
 @Data
-@AllArgsConstructor
 public class BaseResponse<T> implements Serializable {
 
     private int code;
@@ -16,6 +19,11 @@ public class BaseResponse<T> implements Serializable {
 
     private String message;
 
+    public BaseResponse(int code, T data, String message) {
+        this.code = code;
+        this.data = data;
+        this.message = message;
+    }
 
     public BaseResponse(int code, T data) {
         this(code, data, "");
